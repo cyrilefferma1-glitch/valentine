@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Saint Valentin 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffb6c1;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 5;
+        }
+
+        h1 {
+            color: #b30059;
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        button {
+            font-size: 1.2em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yes {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #no {
+            background-color: #cccccc;
+            position: absolute;
+        }
+
+        /* YOUPI */
+        #youpie {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 4em;
+            color: #ff0055;
+            font-weight: bold;
+            animation: pop 1s forwards;
+            z-index: 10;
+        }
+
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            70% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* PHOTOS AUTOUR */
+        .photo {
+            position: fixed;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .top    { top: 10px; }
+        .bottom { bottom: 10px; }
+        .left   { left: 10px; }
+        .right  { right: 10px; }
+
+        .p1 { left: 20%; }
+        .p2 { left: 45%; }
+        .p3 { left: 70%; }
+
+        .b1 { left: 25%; }
+        .b2 { left: 55%; }
+
+        .l1 { top: 25%; }
+        .l2 { top: 55%; }
+
+        .r1 { top: 30%; }
+        .r2 { top: 60%; }
+
+        /* COEURS */
+        .heart {
+            position: absolute;
+            top: -20px;
+            font-size: 20px;
+            animation: fall linear forwards;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PHOTOS -->
+    <img src="images/photo1.jpg" class="photo top p1">
+    <img src="images/photo2.jpg" class="photo top p2">
+    <img src="images/photo3.jpg" class="photo top p3">
+
+    <img src="images/photo4.jpg" class="photo bottom b1">
+    <img src="images/photo1.jpg" class="photo bottom b2">
+
+    <img src="images/photo2.jpg" class="photo left l1">
+    <img src="images/photo3.jpg" class="photo left l2">
+
+    <img src="images/photo4.jpg" class="photo right r1">
+    <img src="images/photo1.jpg" class="photo right r2">
+
+    <div class="container" id="container">
+        <h1 id="question">Veux-tu être ma Valentine ? 💘</h1>
+        <button id="yes">Oui</button>
+        <button id="no">Non</button>
+    </div>
+
+    <script>
+        const noButton = document.getElementById("no");
+        const yesButton = document.getElementById("yes");
+        const container = document.getElementById("container");
+
+        noButton.addEventListener("mouseover", () => {
+            const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        });
+
+        yesButton.addEventListener("click", () => {
+            container.remove();
+
+            const youpi = document.createElement("div");
+            youpi.id = "youpie";
+            youpi.innerText = "YOUPI 🎉💖";
+            document.body.appendChild(youpi);
+
+            setInterval(createHeart, 200);
+        });
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = "💖";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+    </script>
+
+</body>
+</html>
